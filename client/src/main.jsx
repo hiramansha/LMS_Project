@@ -56,7 +56,7 @@ function App() {
     {me.role === 'admin' && stats && <article><p>Users: {stats.users}, enrollments: {stats.enrollments}, demo revenue: Rs {stats.revenue}</p>
       {users.filter(u => u._id !== me.id).map(u => <p key={u._id}>{u.name}, {u.email} <select value={u.role} onChange={e => run(() => api('/users/' + u._id, { role: e.target.value }, 'PUT'))}><option>student</option><option>teacher</option><option>admin</option></select></p>)}</article>}
     {me.role !== 'student' && <Form label="Add course" fields={[['title', 'Course title'], ['description', 'Description'], ['price', 'Price', 'number']]} onSubmit={b => run(() => api('/courses', b))} />}
-    {courses.map(c => <Course key={c.id} c={c} role={me.role} run={run} />)}
+    {courses.map((c, idx) => <Course key={c.id} c={c} role={me.role} run={run} />)}
   </>;
 }
 createRoot(document.getElementById('root')).render(<App />);

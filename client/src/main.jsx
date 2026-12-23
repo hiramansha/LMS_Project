@@ -30,7 +30,7 @@ function getCourseImage(c, idx = 0) {
   for (const [k, v] of Object.entries(map)) {
     if (t.includes(k)) return v;
   }
-  return c?.image || `/images/course-${(idx % 10) + 1}.svg`;
+  return c?.image || `/images/course-${((Number(idx) || 0) % 10) + 1}.svg`;
 }
 const courseThumb = (c, idx = 0) => {
   const t = (c?.title || '').toLowerCase();
@@ -44,7 +44,7 @@ const courseThumb = (c, idx = 0) => {
   if (t.includes('structures') || t.includes('algorithms')) return '/images/course-8.svg';
   if (t.includes('native') || t.includes('mobile')) return '/images/course-9.svg';
   if (t.includes('sql') || t.includes('mongodb')) return '/images/course-10.svg';
-  return c?.image || `/images/course-${(idx % 10) + 1}.svg`;
+  return c?.image || `/images/course-${((Number(idx) || 0) % 10) + 1}.svg`;
 };
 const saved = () => JSON.parse(localStorage.getItem('lms') || 'null');
 async function api(path, body, method = body ? 'POST' : 'GET') {
@@ -60,18 +60,18 @@ function Form({ fields, label, onSubmit }) {
 }
 const youtube = url => url.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
 
-function Course({ c, role, run }) {
+function Course({ c, role, run , idx = 0 }) {
   const [open, setOpen] = useState(false);
   const act = (a, body = {}) => run(() => api(`/courses/${c.id}/${a}`, body));
   const rating = c.reviews.length ? (c.reviews.reduce((s, r) => s + r.stars, 0) / c.reviews.length).toFixed(1) : 'none';
   return <article>
     <h2><img
-  src={c.image || `/images/course-${(idx % 10) + 1}.svg`}
+  src={c.image || `/images/course-${((Number(idx) || 0) % 10) + 1}.svg`}
   alt={c.title}
   className="course-img"
   loading="lazy"
   onError={(e) => {
-    e.currentTarget.src = `/images/course-${(idx % 10) + 1}.svg`;
+    e.currentTarget.src = `/images/course-${((Number(idx) || 0) % 10) + 1}.svg`;
   }}
 />
 {c.title}</h2><p>{c.description}</p><p>Rs {c.price}, students: {c.count}, rating: {rating}</p>

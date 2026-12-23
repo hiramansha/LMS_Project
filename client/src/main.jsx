@@ -4,7 +4,7 @@ import './style.css';
 
 const saved = () => JSON.parse(localStorage.getItem('lms') || 'null');
 async function api(path, body, method = body ? 'POST' : 'GET') {
-  const r = await fetch('http://localhost:5000/api' + path, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + saved()?.token }, body: body && JSON.stringify(body) });
+  const r = await fetch('/api' + path, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + saved()?.token }, body: body && JSON.stringify(body) });
   const data = await r.json();
   if (!r.ok) throw new Error(data.error);
   return data;

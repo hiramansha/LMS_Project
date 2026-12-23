@@ -74,4 +74,12 @@ app.get('/api/analytics', auth('admin'), h(async (req, res) => {
 
 await mongoose.connect(process.env.MONGO_URI);
 if (!(await User.exists({ role: 'admin' }))) await User.create({ name: 'Admin', email: process.env.ADMIN_EMAIL, password: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10), role: 'admin' });
+app.get('/api/admin/users', auth, requireRole('admin'), async (req, res) => {
+  const users = await User.find({}, '-password').sort({ _id: -1 });
+  res.json(users);
+});
+app.patch('/api/admin/users/:id/role', auth, requireRole('admin'), async (req, res) => {
+  const user = await User.findByIdAndUpdate(req.params.id, { role: req.body.role }, { new: true }).select('-password');
+  res.json(user);
+});
 app.listen(5000, () => console.log('API on http://localhost:5000'));

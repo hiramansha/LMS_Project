@@ -1,9 +1,15 @@
 # MERN LMS
-Chahiye: Node.js 20.6+ aur MongoDB (local ya Atlas ka link server/.env mein).
 
-Terminal 1:  cd server && npm install && npm start
-Terminal 2:  cd client && npm install && npm run dev
-Browser:     http://localhost:5173
+A full-stack Learning Management System built with **Node.js, Express, MongoDB, Redis, Cloudinary**, and a modern client app—featuring OTP verification, JWT/RBAC auth, course management, orders, notifications, and admin analytics.
 
-Admin: admin@lms.com / admin123 (server/.env mein pehli dafa chalane se pehle badal lein, JWT_SECRET bhi).
-Teacher banane ke liye: pehle sign up karein, phir admin us ka role badle.
+## Prerequisites
+- **Node.js 20.6+** and **MongoDB** (local or Atlas URI in `server/.env`)
+
+## Quick Start
+- **Backend:** `cd server && npm install && npm start`
+- **Frontend:** `cd client && npm install && npm run dev`
+- **App URL:** http://localhost:5173
+
+## Default Credentials & Roles
+- **Admin:** `admin@lms.com` / `admin123` *(change default credentials and `JWT_SECRET` in `server/.env` before first run)*
+- **Teacher:** Sign up first, then have an admin update the role.

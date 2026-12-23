@@ -65,7 +65,16 @@ function Course({ c, role, run }) {
   const act = (a, body = {}) => run(() => api(`/courses/${c.id}/${a}`, body));
   const rating = c.reviews.length ? (c.reviews.reduce((s, r) => s + r.stars, 0) / c.reviews.length).toFixed(1) : 'none';
   return <article>
-    <h2>{c.title}</h2><p>{c.description}</p><p>Rs {c.price}, students: {c.count}, rating: {rating}</p>
+    <h2><img
+  src={c.image || `/images/course-${(idx % 10) + 1}.svg`}
+  alt={c.title}
+  className="course-img"
+  loading="lazy"
+  onError={(e) => {
+    e.currentTarget.src = `/images/course-${(idx % 10) + 1}.svg`;
+  }}
+/>
+{c.title}</h2><p>{c.description}</p><p>Rs {c.price}, students: {c.count}, rating: {rating}</p>
     {role === 'student' && !c.enrolled && <button onClick={() => act('enroll')}>Enroll (demo payment)</button>}
     <button onClick={() => setOpen(!open)}>{open ? 'Close' : 'Open'}</button>
     {c.manage && <button onClick={() => confirm('Delete this course?') && run(() => api('/courses/' + c.id, null, 'DELETE'))}>Delete</button>}

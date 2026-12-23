@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#15803d"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0a1c12"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="450" rx="20" fill="url(#g)"/>
-  <circle cx="660" cy="95" r="110" fill="#4ade80" fill-opacity="0.18"/>
-  <circle cx="130" cy="390" r="140" fill="#4ade80" fill-opacity="0.12"/>
-  <rect x="56" y="56" width="140" height="34" rx="17" fill="#4ade80" fill-opacity="0.25"/>
-  <text x="126" y="79" fill="#ffffff" font-family="system-ui,sans-serif" font-size="16" font-weight="700" text-anchor="middle">COURSE 07</text>
-  <text x="56" y="245" fill="#ffffff" font-family="system-ui,sans-serif" font-size="48" font-weight="800">Node & APIs</text>
-  <line x1="56" y1="285" x2="260" y2="285" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
+  <rect width="800" height="450" rx="18" fill="url(#bg)"/>
+  <circle cx="670" cy="90" r="120" fill="#4ade80" fill-opacity="0.22"/>
+  <circle cx="120" cy="390" r="140" fill="#4ade80" fill-opacity="0.14"/>
+  <rect x="48" y="46" width="146" height="34" rx="17" fill="#ffffff" fill-opacity="0.16"/>
+  <text x="121" y="69" fill="#ffffff" font-family="system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle">MODULE 07</text>
+  <text x="48" y="238" fill="#ffffff" font-family="system-ui,sans-serif" font-size="52" font-weight="800">Node & APIs</text>
+  <rect x="48" y="272" width="210" height="6" rx="3" fill="#4ade80"/>
+  <text x="48" y="330" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="22">Hands-on LMS Track</text>
 </svg>

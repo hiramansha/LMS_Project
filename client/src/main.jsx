@@ -19,11 +19,6 @@ function getCourseImage(course, idx = 0) {
   if (t.includes('ai')) return '/images/course-1.svg';
   return '/images/course-' + (((Number(idx) || 0) % 11) + 1) + '.svg';
 };
-  for (const [k, v] of Object.entries(map)) {
-    if (t.includes(k)) return v;
-  }
-  return c?.image || `/images/course-${((Number(idx) || 0) % 10) + 1}.svg`;
-}
 const courseThumb = (c, idx = 0) => {
   const t = (c?.title || '').toLowerCase();
   if (t.includes('full-stack') || t.includes('web')) return '/images/course-1.svg';
@@ -36,7 +31,6 @@ const courseThumb = (c, idx = 0) => {
   if (t.includes('structures') || t.includes('algorithms')) return '/images/course-8.svg';
   if (t.includes('native') || t.includes('mobile')) return '/images/course-9.svg';
   if (t.includes('sql') || t.includes('mongodb')) return '/images/course-10.svg';
-  return c?.image || `/images/course-${((Number(idx) || 0) % 10) + 1}.svg`;
 };
 const saved = () => JSON.parse(localStorage.getItem('lms') || 'null');
 async function api(path, body, method = body ? 'POST' : 'GET') {
@@ -52,6 +46,21 @@ function Form({ fields, label, onSubmit }) {
 }
 const youtube = url => url.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
 
+function courseImage(c, idx = 0) {
+  const t = String(c?.title || '').toLowerCase();
+  if (t.includes('full-stack') || t.includes('web')) return '/images/course-2.svg';
+  if (t.includes('prompt') || t.includes('rag')) return '/images/course-3.svg';
+  if (t.includes('next')) return '/images/course-4.svg';
+  if (t.includes('python') || t.includes('data science')) return '/images/course-5.svg';
+  if (t.includes('figma') || t.includes('ui/ux')) return '/images/course-6.svg';
+  if (t.includes('node') || t.includes('api')) return '/images/course-7.svg';
+  if (t.includes('machine learning')) return '/images/course-8.svg';
+  if (t.includes('data structures') || t.includes('algorithm')) return '/images/course-9.svg';
+  if (t.includes('react native') || t.includes('mobile')) return '/images/course-10.svg';
+  if (t.includes('sql') || t.includes('mongodb')) return '/images/course-11.svg';
+  if (t.includes('ai')) return '/images/course-1.svg';
+  return '/images/course-' + (((Number(idx) || 0) % 11) + 1) + '.svg';
+}
 function Course({ c, role, run , idx = 0 }) {
   const [open, setOpen] = useState(false);
   const act = (a, body = {}) => run(() => api(`/courses/${c.id}/${a}`, body));

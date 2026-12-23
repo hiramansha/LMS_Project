@@ -74,6 +74,11 @@ app.get('/api/analytics', auth('admin'), h(async (req, res) => {
 
 await mongoose.connect(process.env.MONGO_URI);
 if (!(await User.exists({ role: 'admin' }))) await User.create({ name: 'Admin', email: process.env.ADMIN_EMAIL, password: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10), role: 'admin' });
+const requireRole = (role) => (req, res, next) => {
+  const userRole = req.user?.role || req.role;
+  if (userRole !== role) return res.status(403).json({ message: 'Forbidden' });
+  next();
+};
 app.get('/api/admin/users', auth, requireRole('admin'), async (req, res) => {
   const users = await User.find({}, '-password').sort({ _id: -1 });
   res.json(users);

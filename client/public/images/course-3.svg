@@ -1,16 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#4338ca"/>
       <stop offset="100%" stop-color="#111329"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="450" rx="18" fill="url(#bg)"/>
-  <circle cx="670" cy="90" r="120" fill="#a5b4fc" fill-opacity="0.22"/>
-  <circle cx="120" cy="390" r="140" fill="#a5b4fc" fill-opacity="0.14"/>
-  <rect x="48" y="46" width="146" height="34" rx="17" fill="#ffffff" fill-opacity="0.16"/>
-  <text x="121" y="69" fill="#ffffff" font-family="system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle">MODULE 03</text>
-  <text x="48" y="238" fill="#ffffff" font-family="system-ui,sans-serif" font-size="52" font-weight="800">Prompt & RAG</text>
-  <rect x="48" y="272" width="210" height="6" rx="3" fill="#a5b4fc"/>
-  <text x="48" y="330" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="22">Hands-on LMS Track</text>
+  <rect width="800" height="450" rx="18" fill="url(#g)"/>
+  <rect x="44" y="42" width="128" height="32" rx="16" fill="#ffffff" fill-opacity="0.16"/>
+  <text x="108" y="63" fill="#ffffff" font-family="system-ui,sans-serif" font-size="14" font-weight="700" text-anchor="middle">RAG</text>
+  <text x="44" y="232" fill="#ffffff" font-family="system-ui,sans-serif" font-size="48" font-weight="800">Prompt & RAG</text>
+  <rect x="44" y="262" width="190" height="6" rx="3" fill="#a5b4fc"/>
+  <rect x="525" y="128" width="165" height="58" rx="12" fill="#1e1b4b" stroke="#a5b4fc" stroke-width="3"/><rect x="575" y="205" width="165" height="58" rx="12" fill="#312e81" stroke="#c7d2fe" stroke-width="3"/><path d="M608 186v19M658 263v34" stroke="#a5b4fc" stroke-width="4"/>
 </svg>

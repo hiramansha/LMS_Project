@@ -66,7 +66,7 @@ function Course({ c, role, run , idx = 0 }) {
   const rating = c.reviews.length ? (c.reviews.reduce((s, r) => s + r.stars, 0) / c.reviews.length).toFixed(1) : 'none';
   return <article>
     <h2><img
-  src={c.image || `/images/course-${((Number(idx) || 0) % 10) + 1}.svg`}
+  src={getCourseImage(c, idx)}.svg`}
   alt={c.title}
   className="course-img"
   loading="lazy"

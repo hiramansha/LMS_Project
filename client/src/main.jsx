@@ -2,6 +2,50 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
+
+
+function getCourseImage(c, idx = 0) {
+  const t = (c?.title || '').toLowerCase();
+  const map = {
+  "full-stack": "/images/course-1.svg",
+  "web": "/images/course-1.svg",
+  "prompt": "/images/course-2.svg",
+  "ai": "/images/course-2.svg",
+  "next": "/images/course-3.svg",
+  "react": "/images/course-3.svg",
+  "python": "/images/course-4.svg",
+  "data science": "/images/course-4.svg",
+  "figma": "/images/course-5.svg",
+  "ui/ux": "/images/course-5.svg",
+  "node": "/images/course-6.svg",
+  "api": "/images/course-6.svg",
+  "machine learning": "/images/course-7.svg",
+  "structures": "/images/course-8.svg",
+  "algorithms": "/images/course-8.svg",
+  "native": "/images/course-9.svg",
+  "mobile": "/images/course-9.svg",
+  "sql": "/images/course-10.svg",
+  "mongodb": "/images/course-10.svg"
+};
+  for (const [k, v] of Object.entries(map)) {
+    if (t.includes(k)) return v;
+  }
+  return c?.image || `/images/course-${(idx % 10) + 1}.svg`;
+}
+const courseThumb = (c, idx = 0) => {
+  const t = (c?.title || '').toLowerCase();
+  if (t.includes('full-stack') || t.includes('web')) return '/images/course-1.svg';
+  if (t.includes('prompt') || t.includes('ai')) return '/images/course-2.svg';
+  if (t.includes('next') || t.includes('react')) return '/images/course-3.svg';
+  if (t.includes('python') || t.includes('data science')) return '/images/course-4.svg';
+  if (t.includes('figma') || t.includes('ui/ux')) return '/images/course-5.svg';
+  if (t.includes('node') || t.includes('api')) return '/images/course-6.svg';
+  if (t.includes('machine learning')) return '/images/course-7.svg';
+  if (t.includes('structures') || t.includes('algorithms')) return '/images/course-8.svg';
+  if (t.includes('native') || t.includes('mobile')) return '/images/course-9.svg';
+  if (t.includes('sql') || t.includes('mongodb')) return '/images/course-10.svg';
+  return c?.image || `/images/course-${(idx % 10) + 1}.svg`;
+};
 const saved = () => JSON.parse(localStorage.getItem('lms') || 'null');
 async function api(path, body, method = body ? 'POST' : 'GET') {
   const r = await fetch('/api' + path, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + saved()?.token }, body: body && JSON.stringify(body) });

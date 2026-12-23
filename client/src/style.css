@@ -98,3 +98,19 @@ form input { flex: 1 1 180px; }
   margin-top: auto;
   padding-top: 8px;
 }
+
+.courses-grid, .course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.course-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  display: block;
+}
